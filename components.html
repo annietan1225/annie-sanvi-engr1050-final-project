@@ -12,18 +12,21 @@
 
 <h1>Components</h1>
 
-<h2>Potentiometer angle sensor</h2>
+<h2>Soil Moisture Sensor</h2>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+<p>An Adafruit STEMMA soil sensor in the plant's pot measures how wet the soil is. It connects to the Pico over I2C (SDA on GP4, SCL on GP5) at address 0x36, and the Pico reads a raw capacitance value from it. Adafruit says this ranges from about 200 (very dry) to 2000 (very wet). We recorded the raw reading in various dry and wet environments and the code converts the raw value to a 0 to 100% moisture scale between those two points. Because the sensor only measures capacitance, this is a relative percentage, not true water content. To test it, we watched thevalues printed in Thonny with the sensor in dry and wet environments/soil, and checked that the percentage rose as the soil got wetter.</p>
 
 <img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
 <img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
 
-<h2>Transistor switch</h2>
+<h2>Temperature, humidity and pressure sensor (BME280)</h2>
 
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
+<p>A BME280 measures the room's temperature, humidity and air pressure. It shares the same two I2C wires as the soil sensor so the Pico can read all of them over one bus. The code converts the temperature to Fahrenheit. To test it, we ran the code to confirm the Pico found the sensor, then checked that the temperature and humidity readings in Thonny were reasonable and changed in expected ways in different conditions.</p>
 
 <img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+
+<h2>OLED display</h2>
+<p>A 128x64 OLED on the same I2C bus shows the plant's status. A controls screen stays up until a button is pressed, then the display shows what the plant needs ("Plant needs water!", "Too cold: raise temp", "Too hot: lower temp", or "All good") along with the moisture, temperature, humidity and pressure readings and the goal values. To test it, we confirmed the full screen updated as the readings changed.</p>
 
 </body>
 </html>
