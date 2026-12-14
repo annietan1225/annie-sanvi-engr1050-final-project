@@ -1,12 +1,93 @@
+/* Plant theme: soft greens, cream "paper", terracotta-pot accents. Plain CSS only. */
+
+html {
+  background-color: #e3ecd9;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(120, 160, 100, 0.18) 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 70%, rgba(120, 160, 100, 0.15) 0 90px, transparent 91px);
+  background-attachment: fixed;
+}
+
 body {
   max-width: 700px;
-  margin: 0 auto;
-  padding: 16px;
-  font-family: sans-serif;
-  line-height: 1.5;
+  margin: 32px auto;
+  padding: 24px 32px 40px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  color: #24382b;
+  background-color: #fbf8ef;
+  border-top: 10px solid #4f7a43;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(40, 70, 40, 0.15);
+}
+
+/* Navigation bar (the first line of links on every page) */
+body > p:first-of-type {
+  font-family: Verdana, sans-serif;
+  font-size: 0.9em;
+  background-color: #dbe8cf;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-align: center;
+}
+
+a {
+  color: #3d6b35;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #b5603c;
+  text-decoration: underline;
+}
+
+h1 {
+  color: #2f5a2c;
+  font-size: 2.2em;
+  margin-bottom: 0.3em;
+  border-bottom: 3px dotted #9cbf88;
+  padding-bottom: 0.2em;
+}
+
+h1::before {
+  content: "🌿 ";
+}
+
+h2 {
+  color: #3d6b35;
+  margin-top: 1.8em;
+  padding-left: 10px;
+  border-left: 6px solid #b5603c;
+}
+
+h2::before {
+  content: "🌱 ";
+}
+
+ul {
+  background-color: #eef4e7;
+  border-radius: 10px;
+  padding: 12px 16px 12px 40px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+li::marker {
+  content: "🍃 ";
+}
+
+b {
+  color: #2f5a2c;
 }
 
 img, video {
   max-width: 100%;
   height: auto;
+  border: 4px solid #c9774f;
+  border-radius: 12px;
+  margin: 6px 4px;
+  box-shadow: 0 3px 8px rgba(60, 40, 20, 0.2);
 }
