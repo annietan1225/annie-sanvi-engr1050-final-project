@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Components</title>
+  <title>Team Square Roots: Components</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,20 +16,19 @@
 
 <p>An Adafruit STEMMA soil sensor in the plant's pot measures how wet the soil is. It connects to the Pico over I2C (SDA on GP4, SCL on GP5) at address 0x36, and the Pico reads a raw capacitance value from it. Adafruit says this ranges from about 200 (very dry) to 2000 (very wet). We recorded the raw reading in various dry and wet environments and the code converts the raw value to a 0 to 100% moisture scale between those two points. Because the sensor only measures capacitance, this is a relative percentage, not true water content. To test it, we watched thevalues printed in Thonny with the sensor in dry and wet environments/soil, and checked that the percentage rose as the soil got wetter.</p>
 
-<img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
-<img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
+<!-- TODO: add a photo of the soil moisture sensor in the pot here. -->
 
 <h2>Temperature, humidity and pressure sensor (BME280)</h2>
 
 <p>A BME280 measures the room's temperature, humidity and air pressure. It shares the same two I2C wires as the soil sensor so the Pico can read all of them over one bus. The code converts the temperature to Fahrenheit. To test it, we ran the code to confirm the Pico found the sensor, then checked that the temperature and humidity readings in Thonny were reasonable and changed in expected ways in different conditions.</p>
 
-<img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+<img src="media/bme280-sensor.jpg" alt="The BME280 temperature, humidity and pressure sensor board, with its green power light on, wired to the Pico on the breadboard." width="300">
 
 <h2>OLED display</h2>
 <p>A 128x64 OLED on the same I2C bus shows the plant's status. A controls screen stays up until a button is pressed, then the display shows what the plant needs ("Plant needs water!", "Too cold: raise temp", "Too hot: lower temp", or "All good") along with the moisture, temperature, humidity and pressure readings and the goal values. To test it, we confirmed the full screen updated as the readings changed.</p>
 
 <img src="media/oled-water-me-screen.jpg" alt="The OLED display showing WATER ME! on the top line, followed by the soil moisture reading, 73.4°F temperature, 47% humidity, and 1019 hPa pressure." width="300">
-<img src="media/screen.jpg" alt="The OLED display." width="300">
+<img src="media/oled-screen.jpg" alt="The OLED display showing Too cold: raise temp, with soil 54% (goal 40%), temperature 62.1F (goal 72F), humidity 43% and pressure 1011 hPa." width="300">
 
 </body>
 </html>
