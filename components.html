@@ -15,7 +15,7 @@
 <h2>Soil Moisture Sensor</h2>
 
 <p>An Adafruit STEMMA soil sensor in the plant's pot measures how wet the soil is. It connects to the Pico over I2C (SDA on GP4, SCL on GP5) at address 0x36, and the Pico reads a raw capacitance value from it. Adafruit says this ranges from about 200 (very dry) to 2000 (very wet). We recorded the raw reading in various dry and wet environments and the code converts the raw value to a 0 to 100% moisture scale between those two points. Because the sensor only measures capacitance, this is a relative percentage, not true water content. To test it, we watched the values printed in Thonny with the sensor in dry and wet environments/soil, and checked that the percentage rose as the soil got wetter.</p>
-<img src="media/plantsensor1.jpg" alt="The soil sensor." width="300">
+<img src="media/plantsensor1.jpg" alt="The soil sensor + wiring." width="300">
 <img src="media/plantsensor2.jpg" alt="The soil sensor." width="300">
 <!-- TODO: add a photo of the soil moisture sensor in the pot here. -->
 
